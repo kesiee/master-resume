@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Tailoring — Sign In</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="card">
+    <div class="logo">ResumeAI</div>
+    <div class="tagline">Tailored resumes, automatically.</div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab tab-active" id="tab-login">Sign In</button>
+      <button class="tab" id="tab-signup">Create Account</button>
+    </div>
+
+    <!-- OAuth Buttons (placeholder for Phase 2) -->
+    <div class="oauth-buttons">
+      <button class="btn-oauth" id="btn-google">
+        <span class="oauth-icon">G</span> Continue with Google
+      </button>
+      <button class="btn-oauth" id="btn-github">
+        <span class="oauth-icon">⌥</span> Continue with GitHub
+      </button>
+    </div>
+
+    <div class="divider">or continue with email</div>
+
+    <!-- Combined form — login + signup use the same submit handler -->
+    <form id="auth-form" novalidate>
+
+      <!-- Login fields -->
+      <div id="login-form">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+      </div>
+
+      <!-- Signup extra fields (hidden by default) -->
+      <div id="signup-form" class="hidden">
+        <div class="form-group">
+          <label for="email-signup">Email</label>
+          <!-- Reuses #email above — only one form visible at a time -->
+        </div>
+        <div class="form-group">
+          <label for="confirm-password">Confirm Password</label>
+          <input type="password" id="confirm-password" placeholder="••••••••" autocomplete="new-password" />
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div id="error-msg" class="msg msg-error hidden"></div>
+      <div id="success-msg" class="msg msg-success hidden"></div>
+
+      <button type="submit" class="btn-primary" id="submit-btn">Sign In</button>
+    </form>
+  </div>
+
+  <!-- Supabase JS v2 (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <!-- Project config — edit SUPABASE_URL and SUPABASE_ANON_KEY here -->
+  <script src="js/config.js"></script>
+  <!-- Auth logic -->
+  <script src="js/auth.js"></script>
+</body>
+</html>
